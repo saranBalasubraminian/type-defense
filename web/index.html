@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type Defense</title>
+<meta name="description" content="An arcade tower-defense game you play by typing. Type the words on the invaders before they reach your core.">
+<meta name="theme-color" content="#07080f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cabinet">
+  <div class="screen" id="screen">
+    <canvas id="game" aria-label="Type Defense game"></canvas>
+
+    <!-- Title -->
+    <section class="overlay" id="title-screen">
+      <h1 class="logo"><span>TYPE</span><b>DEFENSE</b></h1>
+      <p class="tagline">Type the words. Save the core.</p>
+      <button class="px-btn primary blink" id="start-btn">PRESS ENTER TO START</button>
+      <div class="cols">
+        <div class="howto">
+          <h2>HOW TO PLAY</h2>
+          <ul>
+            <li>Invaders march toward your core, each carrying a word.</li>
+            <li><b>Type the word</b> to blast them. The first letter locks on.</li>
+            <li>No mistakes builds a <b>combo</b>: x2, x3, x4 points.</li>
+            <li>Spend coins between waves on <b>towers</b>.</li>
+          </ul>
+          <p class="keys"><kbd>ESC</kbd> unlock target · <kbd>SPACE</kbd> pause · <kbd>M</kbd> sound (menus)</p>
+        </div>
+        <div class="scores">
+          <h2>HIGH SCORES</h2>
+          <ol class="board" id="title-board"></ol>
+          <p class="local-note">Saved on this device only.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop between waves -->
+    <section class="overlay" id="shop-screen" hidden>
+      <h2 class="big" id="shop-title">WAVE 1 CLEAR</h2>
+      <p class="coins">COINS <b id="shop-coins">0</b> · CORE <b id="shop-hp">10/10</b></p>
+      <div class="shop" id="shop-items"></div>
+      <p class="shop-msg" id="shop-msg" role="status"></p>
+      <button class="px-btn primary" id="next-btn">ENTER: NEXT WAVE</button>
+    </section>
+
+    <!-- Pause -->
+    <section class="overlay" id="pause-screen" hidden>
+      <h2 class="big blink">PAUSED</h2>
+      <button class="px-btn primary" id="resume-btn">SPACE: RESUME</button>
+      <button class="px-btn" id="quit-btn">Q: QUIT TO TITLE</button>
+    </section>
+
+    <!-- Game over -->
+    <section class="overlay" id="over-screen" hidden>
+      <h2 class="big over">GAME OVER</h2>
+      <dl class="stats" id="over-stats"></dl>
+      <form id="initials-form" hidden>
+        <label for="initials">NEW HIGH SCORE! ENTER INITIALS</label>
+        <input id="initials" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAA">
+        <button class="px-btn primary" type="submit">SAVE</button>
+      </form>
+      <ol class="board" id="over-board" hidden></ol>
+      <button class="px-btn primary" id="again-btn" hidden>ENTER: PLAY AGAIN</button>
+    </section>
+  </div>
+
+  <div class="bar">
+    <button class="px-btn small" id="mute-btn" aria-pressed="false">SOUND ON</button>
+    <label class="touch" id="touch-wrap" hidden>
+      <span>TAP HERE TO TYPE</span>
+      <input id="touch-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Type here">
+    </label>
+    <span class="hint" id="key-hint">Best with a keyboard.</span>
+  </div>
+</div>
+<script src="words.js"></script>
+<script src="game.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

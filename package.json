@@ -1,0 +1,9 @@
+{
+  "name": "type-defense",
+  "private": true,
+  "description": "Arcade tower defense you play by typing. No dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python -m http.server 8000 -d web"
+  }
+}
